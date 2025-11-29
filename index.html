@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>YouPick</title>
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #3498db;
+        --accent-color: #e67e22;
+        --background-color: #f4f6f7;
+        --card-bg: #ffffff;
+        --text-color: #333333;
+        --border-color: #e0e0e0;
+        --success-color: #27ae60;
+        --danger-color: #e74c3c;
+      }
+
+      /* Global Reset for robust mobile sizing */
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        padding: 0;
+        margin: 0;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      /* Mobile-first padding and layout */
+      .app-content {
+        padding: 20px;
+        width: 100%;
+        padding-bottom: 80px; /* Space for scrolling */
+      }
+      
+      h1, h2, h3 {
+        color: var(--primary-color);
+        margin-top: 0;
+      }
+
+      h1 { font-size: 22px; border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; margin-bottom: 20px; }
+      h2 { font-size: 18px; margin-bottom: 15px; }
+      h3 { font-size: 16px; color: var(--secondary-color); }
+
+      /* Buttons */
+      button {
+        background-color: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 12px 16px; /* Larger touch target */
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: background-color 0.2s;
+        touch-action: manipulation;
+      }
+
+      button:hover {
+        background-color: #2980b9;
+      }
+
+      button:active {
+        background-color: #1f618d;
+        transform: scale(0.98);
+      }
+
+      button:disabled {
+        background-color: #bdc3c7;
+        cursor: not-allowed;
+      }
+
+      button.secondary {
+        background-color: #95a5a6;
+      }
+      button.secondary:hover { background-color: #7f8c8d; }
+
+      button.danger {
+        background-color: var(--danger-color);
+      }
+      button.danger:hover { background-color: #c0392b; }
+
+      button.outline {
+        background-color: transparent;
+        color: var(--secondary-color);
+        border: 1px solid var(--secondary-color);
+      }
+      button.outline:hover { background-color: #ecf0f1; }
+
+      /* Inputs */
+      input[type="text"], input[type="number"], textarea, select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 16px; /* Prevent zoom on mobile */
+        transition: border-color 0.2s;
+      }
+
+      input[type="text"]:focus, textarea:focus, select:focus {
+        border-color: var(--secondary-color);
+        outline: none;
+      }
+
+      /* Cards & Layout */
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        width: 100%; /* Ensure card fits container */
+      }
+
+      .option-item {
+        background-color: #fafafa;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .option-item.winner {
+        border: 2px solid var(--accent-color);
+        background-color: #fff8e1;
+      }
+
+      .comment {
+        background-color: #f8f9fa;
+        border-left: 3px solid var(--secondary-color);
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+        padding-top: 10px; /* Safe area spacer */
+      }
+
+      .logo {
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--primary-color);
+        letter-spacing: -0.5px;
+      }
+      .logo span { color: var(--secondary-color); }
+
+      /* Badges & Text */
+      .badge {
+        font-size: 11px;
+        text-transform: uppercase;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-weight: bold;
+        display: inline-block;
+      }
+
+      .badge.active { background-color: #e8f8f5; color: var(--success-color); border: 1px solid var(--success-color); }
+      .badge.finalized { background-color: #fef9e7; color: var(--accent-color); border: 1px solid var(--accent-color); }
+      
+      .text-small {
+        font-size: 0.85em;
+        color: #7f8c8d;
+      }
+
+      /* Form elements specifics */
+      .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        padding: 5px 0;
+      }
+      .checkbox-wrapper input { width: 20px; height: 20px; margin: 0; }
+
+      .rank-input {
+        width: 50px !important;
+        margin-bottom: 0 !important;
+        text-align: center;
+        margin-right: 10px;
+        padding: 8px !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" class="container"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
